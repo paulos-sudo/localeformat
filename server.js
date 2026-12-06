@@ -20,6 +20,9 @@ const PORT = Number(process.env.PORT || 4022);
 const DISCLAIMER = "Formatting per CLDR conventions — informational, not legal advice.";
 
 const app = express();
+// Behind a TLS-terminating proxy (Railway), req.protocol is "http" unless Express trusts
+// X-Forwarded-Proto; @x402/express builds the 402 resource.url from req.protocol.
+app.set("trust proxy", 1);
 
 const facilitatorConfig =
   process.env.CDP_API_KEY_ID && process.env.CDP_API_KEY_SECRET
